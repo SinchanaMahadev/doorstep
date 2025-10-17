@@ -1,0 +1,332 @@
+:root {
+    --primary: #0073e6;
+    --hover: #0056b3;
+}
+
+* {
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* background: #f4f4f4; */
+}
+main{
+    min-height: 50vh;
+
+}
+
+/* Header Styling */
+/* Navigation Bar Styling */
+header {
+    margin-bottom: 20px;
+    text-align: center;
+    padding: 20px 40px;
+    /* background: #bbdeff; */
+    color: var(--primary);
+    display: flex;
+    justify-content: space-between;
+}
+
+#logo {
+    font-size: 50px;
+    margin: 0;
+    padding: 0;
+    /* color: #0073e6; */
+    font-weight: bolder;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 0 10px;
+}
+
+.button {
+    margin: 2px;
+    padding: 10px;
+    text-decoration: none;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    background-color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.button:hover {
+    color: #fff;
+    /* border: 2px solid #fff; */
+    background-color: var(--primary);
+}
+
+.button:active {
+    background-color: var(--hover);
+}
+
+
+/* Overlay for blur effect */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 5;
+}
+/* Popup for login form */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    /* padding: 20px; */
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+.popup div{
+    margin: 0;
+}
+/* Popup input styles */
+.popup input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    width: 100%;
+    border-radius: 5px;
+}
+/* Form Styling */
+form {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    /* gap: 10px; */
+}
+/* input, select{
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+} */
+/* Link Styling */
+.link {
+    color: var(--primary);
+    text-decoration: underline;
+    font-weight: bold;
+    cursor: pointer;
+}
+.link:hover {
+    text-decoration: none;
+}
+
+
+/* Center content */
+.section {
+    color: black;
+    text-align: center;
+}
+
+
+/* User/Provider Details Section */
+#userDetails,
+#providerDetails {
+    margin-top: 20px;
+    padding: 15px;
+    background: #eef;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+#loginAlert {
+    background-color: #ecf4ff;
+    border-left: 10px solid var(--primary);
+    color: var(--primary);
+}
+
+.section {
+    text-align: center;
+    /* padding: 20px; */
+    background: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    max-width: 100%;
+    margin: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* #userRequests, #completedServices{
+    margin: 20px;
+    text-align: center;
+} */
+#serviceRequests {
+    padding: 0;
+}
+#serviceRequests > h2,#providerServiceHistory > h2{
+    margin: 0;
+    background-color: #ecf4ff;
+    border-bottom: 2px solid var(--primary);
+    border-radius: 10px 10px 0 0;
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 600;
+    padding: 10px;
+}
+#requestsList{
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.request-item {
+    background: #fff;
+    color: #000;
+    border: 2px solid #ddd;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+}
+
+.request-item img {
+    width: 200px;
+    object-fit: cover;
+    text-align: center;
+    border-radius: 10px;
+
+}
+.request-item p{
+    margin: 5px;
+}
+/* .request-item h4 {
+    margin: 0 10px;
+} */
+
+.request-item button {
+    margin: 10px;
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.request-item button:hover {
+    background-color: #e60000;
+}
+#providerServiceHistory > div{
+    padding: 20px;
+}
+.services-table {
+    /* margin: 20px; */
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 16px;
+    text-align: left;
+}
+
+.services-table th, .services-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.services-table th {
+    background-color: #0073e6;
+    color: white;
+}
+
+.services-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.services-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.services-table td {
+    text-align: center;
+}
+
+
+#editUserForm input{
+    width: 50%;
+}
+
+#editUserForm * {
+    margin: 5px 10px;
+}
+
+.editButtons {
+    text-align: center;
+}
+
+.editButtons button {
+    margin: 10px;
+    padding: 10px;
+    width: 200px;
+    text-decoration: none;
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    background-color: var(--primary);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.editButtons button:hover {
+    background-color: var(--hover);
+}
+
+#footer {
+    margin-top: 40px;
+    padding: 50px;
+    color: white;
+    background: #4c4c4c;
+}
+
+#footer>div {
+    margin: 20px 0;
+}
+
+#footer-logo {
+    text-align: center;
+}
+
+#footer-content {
+    display: flex;
+    justify-content: space-around;
+}

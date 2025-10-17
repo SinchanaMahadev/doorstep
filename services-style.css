@@ -1,0 +1,437 @@
+
+:root{
+    --primary: #0073e6;
+    --hover: #0056b3;
+}
+*{
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
+body {
+    margin: 0;
+    padding: 0;
+    /* background: #f4f4f4; */
+}
+
+/* Header Styling */
+/* Navigation Bar Styling */
+header {
+    margin-bottom: 20px;
+    text-align: center;
+    padding:  20px 40px;
+    /* background: #bbdeff; */
+    color: var(--primary);
+    display: flex;
+    justify-content: space-between;
+}
+
+#logo{
+    font-size: 50px;
+    margin: 0;
+    padding: 0;
+    /* color: #0073e6; */
+    font-weight: bolder;
+}
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 0 10px;
+}
+
+.button{
+    margin: 5px;
+    padding: 10px;
+    text-decoration: none;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    background-color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+.button:hover{
+    color: #fff;
+    /* border: 2px solid #fff; */
+    background-color: var(--primary);
+}
+.button:active{
+    background-color: var(--hover);
+}
+
+
+/* Overlay for blur effect */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 5;
+}
+/* Popup for login form */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    /* padding: 20px; */
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+/* Popup input styles */
+.popup input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+/* Form Styling */
+form {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    /* gap: 10px; */
+}
+input, select{
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+/* Link Styling */
+.link {
+    color: var(--primary);
+    text-decoration: underline;
+    font-weight: bold;
+    cursor: pointer;
+}
+.link:hover {
+    text-decoration: none;
+}
+
+.section {
+    margin: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+#serviceDetails{
+    border-left: 10px solid var(--primary);
+    background-color: #ecf4ff;
+}
+#providerDetails{
+    text-align: center;
+
+    /* position: fixed;
+    top: 0;
+    left: 0; */
+}
+#providerDetails > h1 {
+    margin: 0;
+    background-color: #ecf4ff;
+    border-bottom: 2px solid var(--primary);
+    border-radius: 0px;
+    color: var(--primary);
+    font-size: 35px;
+    font-weight: 600;
+    padding: 10px;
+}
+
+#providersContainer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    /* flex-direction: row; */
+}
+
+#detailsContainer, #providersContainer {
+    margin-top: 20px;
+}
+
+.provider-card {
+    width: 400px;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    /* align-items: center; */
+    text-align: center;
+}
+
+.provider-card p {
+    text-align: left;
+}
+.provider-card h3 {
+    margin-top: 0;
+}
+
+.provider-card img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin-top: 10px;
+    object-fit: cover;
+}
+.provider-card:hover{
+    box-shadow: 0 0 10px gray;
+}
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100vw;
+    /* height: 100vh; */
+    overflow: auto; 
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+}
+
+.modal-content option, textarea, button{
+    font-size: larger;
+    resize: none;
+    margin: 10px 0;
+    padding: 10px;
+    width: 100%;
+    /* border: 2px solid var(--primary); */
+    border-radius: 10px;
+}
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+#footer{
+    margin-top: 40px;
+    padding: 50px;
+    color: white;
+    background: #4c4c4c;
+}
+#footer > div{
+    margin: 20px 0;
+}
+#footer-logo{
+    text-align: center;
+}
+#footer-content {
+    display: flex;
+    justify-content: space-around;
+}
+
+/* Medium screens (Tablets and small desktops) */
+@media (max-width: 1024px) {
+
+    nav ul {
+        flex-direction: row;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .provider-card {
+        width: 300px;
+    }
+
+    #providersContainer {
+        gap: 20px;
+    }
+
+    .modal-content {
+        width: 90%;
+        padding: 15px;
+    }
+
+    #footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+}
+
+/* Small screens (Large mobile phones) */
+@media (max-width: 768px) {
+    header {
+        padding: 10px;
+        gap: 0;
+    }
+
+    #logo {
+        font-size: 30px;
+    }
+
+    nav ul {
+        /* flex-direction: column; */
+        /* gap: 5px; */
+    }
+
+    .button {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    #serviceSearch {
+        width: 90%;
+    }
+
+    .provider-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 15px;
+    }
+
+    #footer-content {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Extra-small screens (Mobile phones) */
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+        padding: 10px;
+        gap: 10px;
+    }
+
+    #logo {
+        font-size: 24px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 5px;
+        align-items: center;
+    }
+
+    .button {
+        font-size: 12px;
+        padding: 5px;
+    }
+
+    #serviceSearch {
+        font-size: 0.9em;
+        padding: 10px;
+        width: 95%;
+    }
+
+    .provider-card {
+        width: 100%;
+    }
+
+    .provider-card img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .modal-content {
+        width: 95%;
+        font-size: smaller;
+        padding: 10px;
+    }
+
+    footer p {
+        font-size: 0.8em;
+        text-align: center;
+    }
+
+    #footer-content {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Ultra-small screens (Feature phones and very small devices) */
+@media (max-width: 360px) {
+    header {
+        padding: 5px;
+    }
+
+    #logo {
+        font-size: 20px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .button {
+        font-size: 10px;
+        padding: 5px;
+    }
+
+    #serviceSearch {
+        font-size: 0.8em;
+        padding: 8px;
+        width: 100%;
+    }
+
+    .provider-card {
+        width: 100%;
+    }
+
+    .modal-content {
+        font-size: 0.8em;
+        padding: 10px;
+    }
+
+    footer p {
+        font-size: 0.7em;
+    }
+
+    #footer-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
